@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة إدارة InstaExchang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background: #f3f4f6; color: #1f2937; padding: 20px; }
+        .wrap { max-width: 1100px; margin: 0 auto; }
+        .card { background: #fff; padding: 20px; border-radius: 16px; margin-bottom: 18px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+        h2 { color: #4c1d95; margin-bottom: 14px; }
+        h3 { color: #5b21b6; margin-bottom: 12px; font-size: 1.05rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .form-group { margin-bottom: 10px; }
+        label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+        input, select { width: 100%; padding: 9px 11px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 0.9rem; }
+        .btn { background: #5b21b6; color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+        .btn:hover { opacity: .95; }
+        .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+        .btn-muted { background:#6b7280; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; }
+        th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: right; vertical-align: top; }
+        th { background: #5b21b6; color: #fff; position: sticky; top: 0; }
+        .hidden { display: none; }
+        .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+        .note { background:#eff6ff; border:1px solid #bfdbfe; color:#1e40af; padding:10px 12px; border-radius:10px; font-size:0.82rem; margin-bottom:12px; }
+        code { background:#f3f4f6; padding:2px 6px; border-radius:6px; direction:ltr; display:inline-block; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="topbar">
+        <h2>⚙️ لوحة تحكم InstaExchang</h2>
+        <div id="adminActions" class="hidden">
+            <button class="btn btn-muted btn-sm" onclick="loadAdminData()">تحديث</button>
+            <button class="btn btn-muted btn-sm" onclick="logoutAdmin()">تسجيل خروج</button>
+        </div>
+    </div>
+
+    <div id="loginCard" class="card" style="max-width:460px; margin:40px auto;">
+        <h3>تسجيل دخول المشرف</h3>
+        <div class="note">اضبط رابط الـ API في الملف (المتغير <code>window.INSTACASH_API_BASE</code>) قبل الاستخدام على الإنترنت.</div>
+        <div class="form-group">
+            <label>اسم المستخدم:</label>
+            <input type="text" id="loginUser" value="admin" autocomplete="username">
+        </div>
+        <div class="form-group">
+            <label>كلمة المرور:</label>
+            <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button class="btn" style="width:100%;" onclick="loginAdmin(this)">دخول</button>
+    </div>
+
+    <div id="dashboard" class="hidden">
+        <div class="card">
+            <h3>إعدادات المنصة والعمولات والحدود</h3>
+            <div class="note">أرقام وحسابات الاستقبال الفعلية تُدار من جدول «محافظ وحسابات الاستقبال والإرسال» بالأسفل.</div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>حالة الموقع:</label>
+                    <select id="siteOpen">
+                        <option value="true">🟢 متاح للعمل</option>
+                        <option value="false">🔴 متوقف مؤقتاً</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>مواعيد العمل اليومية:</label>
+                    <input type="text" id="workHours" placeholder="من 8 صباحا إلى 12 ليلا">
+                </div>
+                <div class="form-group">
+                    <label>رقم واتساب الدعم:</label>
+                    <input type="text" id="whatsappNumber" placeholder="2010xxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>عمولة (كاش ➔ إنستاباي) لكل 1000:</label>
+                    <input type="number" id="perMilleCashToInsta" min="0" max="200" step="1">
+                </div>
+                <div class="form-group">
+                    <label>عمولة (إنستاباي ➔ كاش) لكل 1000:</label>
+                    <input type="number" id="perMilleInstaToCash" min="0" max="200" step="1">
+                </div>
+                <div class="form-group">
+                    <label>الحد الأدنى للمبلغ (جنيه):</label>
+                    <input type="number" id="minAmount" min="100" step="1">
+                </div>
+                <div class="form-group">
+                    <label>الحد الأقصى للمبلغ (جنيه):</label>
+                    <input type="number" id="maxAmount" min="100" step="1">
+                </div>
+            </div>
+            <button class="btn" onclick="saveSettings()">💾 حفظ التغييرات</button>
+        </div>
+
+        <div class="card">
+            <h3>🧩 وسائل وطرق التحويل</h3>
+            <div class="note">أي وسيلة تضيفها هنا ستظهر تلقائياً في الموقع وفي قائمة اختيار الوسيلة للعميل. يمكنك إضافة أكثر من وسيلة إنستاباي/IPA، وكل واحدة بتظهر كخيار مستقل وتوقفها أو تعدلها متى حبيت.</div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>اسم الوسيلة (كما يظهر للعميل):</label>
+                    <input type="text" id="newMethodLabel" placeholder="مثال: فوري / وي باي / محفظة بنكية">
+                </div>
+                <div class="form-group">
+                    <label>نوع الوسيلة:</label>
+                    <select id="newMethodKind">
+                        <option value="wallet">محفظة كاش (خيار للعميل)</option>
+                        <option value="instapay">إنستاباي / IPA (خيار للعميل)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>كود الوسيلة (اختياري - أحرف إنجليزية):</label>
+                    <input type="text" id="newMethodKey" placeholder="اتركه فارغاً لتوليده تلقائياً">
+                </div>
+            </div>
+            <button class="btn btn-sm" onclick="addPaymentMethod()">➕ إضافة وسيلة جديدة</button>
+
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>النوع</th>
+                            <th>الكود</th>
+                            <th>الترتيب</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="methodsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>💳 محافظ وحسابات الاستقبال والإرسال والحد اليومي</h3>
+            <div class="note">غيّر الرقم أو الحد اليومي أو نوع الحساب أو الحالة ثم اضغط «حفظ»؛ التعديلات تظهر للعميل فورًا عند فتح نافذة التحويل.</div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>الوسيلة:</label>
+                    <select id="newWalletProvider"></select>
+                </div>
+                <div class="form-group">
+                    <label>نوع الحساب:</label>
+                    <select id="newWalletAccountType">
+                        <option value="both">استقبال وإرسال</option>
+                        <option value="receive">استقبال فقط</option>
+                        <option value="send">إرسال فقط</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>الرقم أو عنوان IPA:</label>
+                    <input type="text" id="newWalletValue" placeholder="01068571314 أو name@instapay">
+                </div>
+                <div class="form-group">
+                    <label>الحد اليومي (جنيه):</label>
+                    <input type="number" id="newWalletLimit" value="60000" min="0" step="1">
+                </div>
+            </div>
+            <button class="btn btn-sm" onclick="addWalletAccount()">➕ إضافة حساب استقبال / إرسال</button>
+
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الوسيلة</th>
+                            <th>نوع الحساب</th>
+                            <th>الرقم / IPA</th>
+                            <th>المستخدم اليوم</th>
+                            <th>الحد اليومي</th>
+                            <th>المتبقي</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="walletsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📋 طلبات التحويل الواردة</h3>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الكود</th>
+                            <th>المسار</th>
+                            <th>المُرسل</th>
+                            <th>الصافي</th>
+                            <th>حساب الاستقبال</th>
+                            <th>من</th>
+                            <th>إلى</th>
+                            <th>الحالة / ملاحظة</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../config.js"></script>
+<script>
+  // fallback: إذا فُتح admin بشكل منفصل يمكنك ضبط الرابط هنا
+  window.INSTACASH_API_BASE = window.INSTACASH_API_BASE || "";
+</script>
+<script src="./admin.js"></script>
+</body>
+</html>
