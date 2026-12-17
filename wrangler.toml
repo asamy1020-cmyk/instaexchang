@@ -1,0 +1,7 @@
+name = "instacashs-api"
+main = "worker/index.js"
+compatibility_date = "2026-06-01"
+
+[vars]
+# بعد رفع الموقع غيّر هذا إلى نطاقك فقط (مثال: https://username.github.io)
+ALLOWED_ORIGIN = "https://asamy1020-cmyk.github.io"

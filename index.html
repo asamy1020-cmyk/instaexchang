@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#10233f">
+    <meta name="description" content="InstaExchang — تحويلات إلكترونية سريعة وآمنة بين المحافظ وInstaPay.">
+    <title>InstaExchang | تحويلات إلكترونية سريعة وآمنة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #087f8c;
+            --primary-dark: #10233f;
+            --primary-light: #e2f5f4;
+            --accent: #f2a541;
+            --danger: #dc2626;
+            --bg: #f3f4f6;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: #f1f5f7; color: var(--text); display: flex; justify-content: center; }
+
+        .app-container {
+            width: 100%;
+            max-width: 1180px;
+            min-height: 100vh;
+            background: var(--bg);
+            padding-bottom: 85px;
+            position: relative;
+            box-shadow: 0 0 40px rgba(16,35,63,.08);
+        }
+
+        header {
+            background: linear-gradient(115deg, #10233f, #174f68 72%, #087f8c);
+            color: #fff;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom-left-radius: 22px;
+            border-bottom-right-radius: 22px;
+        }
+        .logo { font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+        .logo span { background: #fff; color: var(--primary); padding: 2px 8px; border-radius: 8px; font-size: 0.85rem; }
+        .status-badge {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid #10b981;
+            color: #a7f3d0;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .status-badge.closed {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #f87171;
+            color: #fecaca;
+        }
+
+        .alert-bar {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 10px 15px;
+            margin: 12px 15px 0;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            text-align: center;
+            font-weight: 700;
+            border: 1px solid #fde68a;
+        }
+        .trust-banner {
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .card {
+            background: var(--card);
+            margin: 12px 15px;
+            padding: 18px;
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .route-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: #f3f4f6;
+            padding: 5px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+        .route-tab {
+            border: none;
+            background: transparent;
+            padding: 8px;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--muted);
+            cursor: pointer;
+        }
+        .route-tab.active {
+            background: #fff;
+            color: var(--primary);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .calc-box {
+            background: #f9fafb;
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            transition: 0.2s;
+        }
+        .calc-box:focus-within { border-color: var(--primary); background: #fff; }
+        .calc-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .calc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .calc-row input {
+            width: 55%;
+            border: none;
+            background: transparent;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text);
+            outline: none;
+        }
+        .method-select {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            outline: none;
+        }
+        .badge-pill {
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.82rem;
+            white-space: nowrap;
+        }
+
+        .rate-info {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 14px;
+            line-height: 1.7;
+        }
+        .rate-info strong { color: var(--text); }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(91, 33, 182, 0.25);
+        }
+        .btn-primary:disabled {
+            background: #9ca3af;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 15px; }
+        .quick-btn {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 14px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .section-title { font-size: 1rem; font-weight: 800; margin-bottom: 12px; color: var(--primary-dark); }
+        .features-list { list-style: none; font-size: 0.88rem; line-height: 2.1; }
+        .step-item { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+        .step-num {
+            background: var(--primary);
+            color: #fff;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text h4 { font-size: 0.9rem; font-weight: 700; }
+        .step-text p { font-size: 0.8rem; color: var(--muted); }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 1180px;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid var(--border);
+            z-index: 100;
+        }
+        .nav-item {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 600;
+            cursor: pointer;
+            gap: 3px;
+            text-decoration: none;
+        }
+        .nav-item.active { color: var(--primary); font-weight: 800; }
+        .nav-icon { font-size: 1.2rem; }
+
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 200;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .modal.show { display: flex; }
+        .modal-content {
+            background: #fff;
+            width: 100%;
+            max-width: 1180px;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            padding: 22px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .wallet-copy-box {
+            background: #f3e8ff;
+            border: 1px dashed var(--primary);
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 12px 0;
+        }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
+        .form-group input {
+            width: 100%;
+            padding: 11px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            background: #fff;
+        }
+
+        .tx-card {
+            border-right: 4px solid var(--primary);
+            padding: 12px;
+            background: #f9fafb;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 0.84rem;
+        }
+        .badge-status {
+            background: #fef3c7;
+            color: #b45309;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .badge-status.completed { background: #d1fae5; color: #065f46; }
+        .badge-status.rejected { background: #fee2e2; color: #991b1b; }
+        .btn-secondary {
+            background: #f3f4f6;
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .app-container { max-width:1180px; overflow:hidden; padding-bottom:90px; }
+        header { padding:18px clamp(16px,4vw,46px); background:linear-gradient(115deg,#10233f,#174f68 72%,#087f8c); }
+        .site-nav { display:flex; gap:4px; overflow-x:auto; padding:10px clamp(10px,3vw,32px); background:white; border-bottom:1px solid var(--border); }
+        .site-nav button { flex:0 0 auto; border:0; border-radius:10px; padding:9px 13px; background:transparent; color:#526276; font-weight:700; cursor:pointer; }
+        .site-nav button:hover,.site-nav button.active { background:#e2f5f4; color:#087f8c; }
+        .page { padding:10px clamp(8px,2vw,22px); }
+        #page-home { display:none; }
+        #page-home.active { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr); grid-template-areas:'hero exchange' 'benefits quick' 'steps steps'; align-items:start; gap:8px 22px; }
+        .hero-copy { grid-area:hero; padding:clamp(22px,4vw,54px) 12px 20px; }
+        .hero-copy .eyebrow { color:#087f8c; background:#e2f5f4; padding:7px 13px; border-radius:30px; font-size:.82rem; font-weight:800; }
+        .hero-copy h1 { color:#10233f; font-size:clamp(2rem,4vw,3.5rem); line-height:1.35; margin:18px 0 8px; }
+        .hero-copy h1 span { color:#087f8c; }
+        .hero-copy p { max-width:570px; color:#66758a; line-height:1.9; }
+        .hero-points { display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:19px; color:#43546a; font-size:.86rem; font-weight:700; }
+        #exchangeCard { grid-area:exchange; margin:18px 0 10px; padding:clamp(18px,2.5vw,28px); border:1px solid #e4ecef; box-shadow:0 18px 50px #10233f1c; }
+        #benefitsCard { grid-area:benefits; margin:0; }
+        #stepsCard { grid-area:steps; }
+        #page-home .quick-actions { grid-area:quick; align-self:center; }
+        #alertBar,#page-home .trust-banner { display:none; }
+        #apiStatusBar { grid-column:1/-1; }
+        .card { border:1px solid #edf0f2; box-shadow:0 8px 26px #10233f0b; }
+        .calc-box { background:#f5f9fa; }
+        .method-select { max-width:54%; }
+        .btn-primary { background:linear-gradient(110deg,#087f8c,#0a9c98); box-shadow:0 8px 20px #087f8c33; }
+        .section-title { color:#10233f; }
+        .bottom-nav { max-width:1180px; border-radius:18px 18px 0 0; box-shadow:0 -6px 28px #10233f12; }
+        .page-heading { padding:28px clamp(16px,4vw,46px); margin:10px 0 18px; border-radius:20px; color:white; background:linear-gradient(115deg,#10233f,#087f8c); }
+        .page-heading h1 { font-size:clamp(1.7rem,3vw,2.5rem); margin-bottom:4px; }
+        .page-heading p { opacity:.84; }
+        .content-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+        .content-tile { background:white; padding:22px; border-radius:17px; border:1px solid #e8eef0; box-shadow:0 8px 24px #10233f0b; }
+        .content-tile h3 { color:#10233f; margin-bottom:8px; }
+        .content-tile p { color:#64748b; line-height:1.9; font-size:.9rem; }
+        .content-tile .tile-icon { font-size:1.6rem; margin-bottom:10px; }
+        .inline-action { display:inline-block; margin-top:12px; border:0; background:#e2f5f4; color:#087f8c; padding:9px 14px; border-radius:10px; font-weight:800; text-decoration:none; cursor:pointer; }
+        .policy-copy { line-height:2; color:#536276; }
+        .policy-copy h2 { margin:18px 0 5px; color:#10233f; font-size:1.05rem; }
+        @media(max-width:760px) {
+          body { display:block; } .app-container { max-width:none; padding-bottom:86px; }
+          header { padding:15px 16px; } .logo { font-size:1.08rem; } .status-badge { font-size:.68rem; }
+          .site-nav { padding:7px 9px; } .site-nav button { padding:8px 11px; font-size:.78rem; }
+          #page-home.active { display:flex; flex-direction:column; gap:0; }
+          .hero-copy { padding:22px 8px 7px; } .hero-copy h1 { font-size:2rem; }
+          #exchangeCard,#benefitsCard,#stepsCard { width:100%; }
+          #exchangeCard { margin:12px 0; }
+          .content-grid { grid-template-columns:1fr; } .bottom-nav { max-width:none; }
+          .page { padding:8px 0; }
+        }
+        @media(min-width:761px) { .bottom-nav { display:none; } }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <div class="logo">✦ InstaExchang <span>تحويلات ذكية</span></div>
+        <div id="statusBadge" class="status-badge">🟢 الخدمة متاحة</div>
+    </header>
+
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+        <button class="active" data-tab="home" onclick="switchTab('home')">الرئيسية</button>
+        <button data-tab="about" onclick="switchTab('about')">من نحن</button>
+        <button data-tab="reviews" onclick="switchTab('reviews')">آراء العملاء</button>
+        <button data-tab="affiliate" onclick="switchTab('affiliate')">الإحالة</button>
+        <button data-tab="blog" onclick="switchTab('blog')">المدونة</button>
+        <button data-tab="contact" onclick="switchTab('contact')">تواصل معنا</button>
+        <button data-tab="orders" onclick="switchTab('orders')">طلباتي</button>
+    </nav>
+
+    <!-- الصفحة 1: الرئيسية -->
+    <div id="page-home" class="page active">
+        <section class="hero-copy">
+            <span class="eyebrow">● تحويلات إلكترونية موثوقة</span>
+            <h1>حوّل أموالك <span>بسهولة وأمان</span></h1>
+            <p>بدّل بين المحافظ الإلكترونية وInstaPay بخطوات واضحة، وسعر تحويل ظاهر لك قبل تأكيد طلبك.</p>
+            <div class="hero-points"><span>✓ أسعار واضحة</span><span>✓ متابعة الطلب</span><span>✓ دعم مباشر</span></div>
+        </section>
+        <div id="alertBar" class="alert-bar">⏰ مواعيد العمل اليومية: من 8 صباحا إلى 12 ليلا</div>
+        <div class="trust-banner">⚡️ أموالك في أمان ⚡️ حول وأنت مطمئن ⚡️</div>
+
+        <div class="card" id="exchangeCard">
+            <div style="font-size:0.78rem;color:var(--muted);line-height:1.8;margin-bottom:12px;">
+                اختر الوسيلة التي تحوّل منها والوسيلة التي تستقبل عليها. كل الوسائل — بما فيها كل عناوين إنستاباي — متاحة للاختيار.
+            </div>
+
+            <div class="calc-box">
+                <div class="calc-label">
+                    <span>أنت ترسل من (الوسيلة)</span>
+                    <span>EGP</span>
+                </div>
+                <div class="calc-row">
+                    <input type="number" id="sendAmount" value="1020" min="100" oninput="calcFromSend()">
+                    <select id="sendMethod" class="method-select" onchange="onMethodChange()"></select>
+                </div>
+            </div>
+
+            <div class="calc-box">
+                <div class="calc-label">
+                    <span>أنت تستقبل على (الوسيلة)</span>
+                    <span>EGP</span>
+                </div>
+                <div class="calc-row">
+                    <input type="number" id="receiveAmount" value="1000" min="100" oninput="calcFromReceive()">
+                    <select id="receiveMethod" class="method-select" onchange="onMethodChange()"></select>
+                </div>
+            </div>
+
+            <div id="rateInfo" class="rate-info">
+                الحد الأدنى: <strong>1,000 جنيه</strong> | الحد الأقصى: <strong>60,000 جنيه</strong><br>
+                سعر الصرف: <strong>1000 إنستاباي = 1020 محفظة كاش</strong> (20 على الألف)
+            </div>
+
+            <button id="convertBtn" class="btn-primary" onclick="openCheckout()">تحويل الآن 🚀</button>
+        </div>
+
+        <div class="quick-actions">
+            <button class="quick-btn" onclick="switchTab('orders')">📖 عرض معاملاتي السابقة</button>
+            <a id="waQuickBtn" href="https://wa.me/201068571314" target="_blank" class="quick-btn">🎧 التواصل مع الدعم</a>
+        </div>
+
+        <div class="card" id="benefitsCard">
+            <div class="section-title">لماذا تختار InstaExchang؟</div>
+            <ul class="features-list">
+                <li>✔️ خطوات تحويل سهلة وواضحة</li>
+                <li>✔️ متابعة حالة طلبك في أي وقت</li>
+                <li>✔️ دعم فني فوري ومباشر عبر واتساب</li>
+                <li>✔️ شفافية كاملة ولا توجد أي رسوم خفية</li>
+            </ul>
+        </div>
+
+        <div class="card" id="stepsCard">
+            <div class="section-title">كيف يعمل الموقع؟</div>
+            <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-text">
+                    <h4>أدخل المبلغ</h4>
+                    <p>حدد المبلغ الذي تريد استلامه أو إرساله وسيظهر لك الصافي تلقائياً.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-text">
+                    <h4>قم بالدفع</h4>
+                    <p>حوّل المبلغ المطلوب إلى رقم الاستقبال المخصص لطلبك.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-text">
+                    <h4>تأكيد الدفع</h4>
+                    <p>أدخل بيانات التحويل والاستلام وسنقوم بتنفيذ العملية فوراً.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الصفحة 2: معاملاتي -->
+    <div id="page-orders" class="page">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <div class="section-title" style="margin:0;">📖 سجل معاملاتي السابقة</div>
+                <button class="btn-secondary" onclick="refreshOrders()">تحديث الحالة</button>
+            </div>
+            <div id="ordersList"></div>
+        </div>
+    </div>
+
+    <!-- الصفحة 3: المزيد -->
+    <div id="page-more" class="page">
+        <div class="card">
+            <div class="section-title">ℹ️ شروط الاستخدام ومواعيد العمل</div>
+            <p style="font-size:0.84rem; line-height:1.9; color:var(--muted);">
+                • مواعيد العمل اليومية: <strong id="moreWorkHours">من 8 صباحا إلى 12 ليلا</strong>.<br>
+                • يُرجى التحويل من حساب مطابق لبيانات الطلب وإدخال عنوان الاستقبال (IPA أو رقم المحفظة) بدقة.<br>
+                • إدارة المنصة والعمولات والأرقام تتم عبر لوحة الإدارة المخصصة.
+            </p>
+            <p style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem"><a href="#privacy" onclick="switchTab('privacy');return false">سياسة الخصوصية</a><a href="#terms" onclick="switchTab('terms');return false">الشروط والأحكام</a><a href="#blog" onclick="switchTab('blog');return false">المدونة</a></p>
+        </div>
+    </div>
+
+    <div id="page-about" class="page">
+        <div class="page-heading"><h1>من نحن</h1><p>InstaExchang — منصة لتسهيل التحويل بين وسائل الدفع الرقمية.</p></div>
+        <div class="content-grid">
+            <article class="content-tile"><div class="tile-icon">🛡️</div><h3>الأمان أولويتنا</h3><p>نعرض تفاصيل العملية قبل إرسال الطلب، ونوفر رمزاً خاصاً لمتابعة كل معاملة.</p></article>
+            <article class="content-tile"><div class="tile-icon">⚡</div><h3>تجربة بسيطة</h3><p>اختر وسيلة الإرسال والاستلام، أدخل المبلغ، وتابع حالة طلبك من مكان واحد.</p></article>
+            <article class="content-tile"><div class="tile-icon">💬</div><h3>نحن بجانبك</h3><p>فريق الدعم متاح لمساعدتك والإجابة عن استفسارات التحويل.</p><button class="inline-action" onclick="switchTab('contact')">تواصل معنا</button></article>
+        </div>
+    </div>
+    <div id="page-reviews" class="page">
+        <div class="page-heading"><h1>آراء العملاء</h1><p>نهتم بتجربتك ونعمل باستمرار على تحسين خدمات التحويل.</p></div>
+        <div class="content-grid">
+            <article class="content-tile"><div class="tile-icon">★★★★★</div><h3>تحويل واضح وسهل</h3><p>واجهة بسيطة تعرض المبلغ والوسائل قبل تأكيد الطلب.</p></article>
+            <article class="content-tile"><div class="tile-icon">★★★★★</div><h3>متابعة مريحة</h3><p>ارجع إلى سجل المعاملات لمعرفة آخر تحديث لطلبك.</p></article>
+            <article class="content-tile"><div class="tile-icon">★★★★★</div><h3>دعم متاح</h3><p>تواصل مع فريقنا عند الحاجة إلى مساعدة بشأن التحويل.</p></article>
+        </div>
+    </div>
+    <div id="page-affiliate" class="page">
+        <div class="page-heading"><h1>برنامج الإحالة</h1><p>شارك InstaExchang مع أصدقائك وعرّفهم على تجربة تحويل أسهل.</p></div>
+        <div class="card"><h2 class="section-title">ابدأ المشاركة</h2><p style="line-height:2;color:var(--muted)">تواصل معنا لمعرفة تفاصيل الانضمام إلى برنامج الإحالة وآلية احتساب المكافآت المتاحة.</p><button class="inline-action" onclick="switchTab('contact')">اسأل فريق الدعم</button></div>
+    </div>
+    <div id="page-blog" class="page">
+        <div class="page-heading"><h1>المدونة</h1><p>تحديثات ومواد تساعدك على استخدام وسائل الدفع الرقمية.</p></div>
+        <div class="content-grid">
+            <article class="content-tile"><div class="tile-icon">📲</div><h3>دليل التحويل عبر المحافظ</h3><p>تعرّف على خطوات إرسال طلب تحويل ومتابعته من InstaExchang.</p></article>
+            <article class="content-tile"><div class="tile-icon">💳</div><h3>استخدام InstaPay</h3><p>معلومات أساسية لإدخال عنوان IPA بشكل صحيح عند التحويل.</p></article>
+            <article class="content-tile"><div class="tile-icon">🔔</div><h3>تحديثات المنصة</h3><p>نعمل على تحسين تجربة الاستخدام وإضافة وسائل دفع حسب التوفر.</p></article>
+        </div>
+    </div>
+    <div id="page-contact" class="page">
+        <div class="page-heading"><h1>تواصل معنا</h1><p>فريقنا جاهز لمساعدتك في استفسارات التحويل والدعم.</p></div>
+        <div class="content-grid">
+            <article class="content-tile"><div class="tile-icon">🎧</div><h3>الدعم المباشر</h3><p>راسل فريق الدعم عبر واتساب لمساعدتك بخصوص طلبك.</p><a id="contactWa" class="inline-action" href="https://wa.me/201068571314" target="_blank" rel="noreferrer">ابدأ المحادثة</a></article>
+            <article class="content-tile"><div class="tile-icon">🕒</div><h3>ساعات العمل</h3><p id="contactHours">من 8 صباحا إلى 12 ليلا</p></article>
+            <article class="content-tile"><div class="tile-icon">📋</div><h3>متابعة معاملة</h3><p>افتح سجل معاملاتي لمراجعة حالة طلباتك.</p><button class="inline-action" onclick="switchTab('orders')">عرض معاملاتي</button></article>
+        </div>
+    </div>
+    <div id="page-privacy" class="page"><div class="page-heading"><h1>سياسة الخصوصية</h1><p>كيف نتعامل مع بيانات الاستخدام والطلبات.</p></div><div class="card policy-copy"><h2>البيانات التي نستخدمها</h2><p>نستخدم البيانات التي تدخلها لإتمام طلب التحويل ومتابعة حالته والتواصل بشأنه عند الحاجة.</p><h2>حماية البيانات</h2><p>لا تشارك بيانات الدخول أو رموز التحقق مع أي شخص. تستخدم تفاصيل الحساب التي تقدمها لتنفيذ العملية المطلوبة فقط.</p><h2>التواصل</h2><p>للاستفسار عن بياناتك أو طلبك، تواصل مع فريق الدعم.</p></div></div>
+    <div id="page-terms" class="page"><div class="page-heading"><h1>الشروط والأحكام</h1><p>إرشادات استخدام خدمات InstaExchang.</p></div><div class="card policy-copy"><h2>طلبات التحويل</h2><p>تحقق من وسيلة الإرسال والاستلام والمبلغ وبيانات الحساب قبل تأكيد الطلب.</p><h2>الأسعار والحدود</h2><p>يظهر سعر التحويل والحدود المتاحة في صفحة التحويل، وقد تختلف الوسائل المتاحة حسب إعدادات الخدمة.</p><h2>الدعم</h2><p>احتفظ برقم الطلب لمتابعته، وتواصل مع الدعم إذا واجهت مشكلة أثناء تنفيذ العملية.</p></div></div>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
+            <span class="nav-icon">🏠</span>
+            <span>الرئيسية</span>
+        </button>
+        <button class="nav-item" id="nav-orders" onclick="switchTab('orders')">
+            <span class="nav-icon">📋</span>
+            <span>معاملاتي</span>
+        </button>
+        <a id="waNavBtn" href="https://wa.me/201068571314" target="_blank" class="nav-item">
+            <span class="nav-icon">🎧</span>
+            <span>الدعم الفني</span>
+        </a>
+        <button class="nav-item" id="nav-more" onclick="switchTab('more')">
+            <span class="nav-icon">ℹ️</span>
+            <span>المزيد</span>
+        </button>
+    </nav>
+    <footer style="padding:18px 24px;text-align:center;color:#708095;font-size:.78rem;border-top:1px solid #e8eef0;background:#fff">
+        <strong style="color:#10233f">InstaExchang</strong> · تحويلات واضحة وتجربة آمنة
+        <div style="margin-top:8px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap">
+            <a href="#privacy" onclick="switchTab('privacy');return false">سياسة الخصوصية</a>
+            <a href="#terms" onclick="switchTab('terms');return false">الشروط والأحكام</a>
+            <a href="#contact" onclick="switchTab('contact');return false">تواصل معنا</a>
+        </div>
+    </footer>
+</div>
+
+<!-- نافذة تأكيد الدفع -->
+<div class="modal" id="checkoutModal">
+    <div class="modal-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="font-size:1.1rem; color:var(--primary);">تأكيد عملية التحويل</h3>
+            <button onclick="closeModal()" style="background:none; border:none; font-size:1.3rem; cursor:pointer;">✖</button>
+        </div>
+
+        <p style="font-size:0.85rem; color:var(--muted);">
+            يرجى تحويل مبلغ <strong id="modalSendAmt" style="color:var(--danger); font-size:1rem;">1020</strong> جنيه عبر <strong id="modalSendMethod">فودافون كاش</strong> إلى بيانات الاستقبال التالية:
+        </p>
+
+        <div class="wallet-copy-box">
+            <div>
+                <div style="font-size:0.75rem; color:var(--muted);">بيانات الاستقبال الخاصة بالمنصة</div>
+                <strong id="targetWalletNumber" style="font-size:1.1rem; letter-spacing:0.5px;">01068571314</strong>
+            </div>
+            <button onclick="copyWallet()" style="background:var(--primary); color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer;">نسخ</button>
+        </div>
+
+        <div class="form-group">
+            <label id="senderFieldLabel">رقم الهاتف الذي قمت بالتحويل منه:</label>
+            <input type="text" id="senderAccount" placeholder="مثال: 010xxxxxxxx">
+        </div>
+
+        <div class="form-group">
+            <label id="receiverFieldLabel">عنوان إنستاباي (IPA) أو رقم الاستلام:</label>
+            <input type="text" id="receiverAccount" placeholder="مثال: ahmedsamy286@instapay">
+        </div>
+
+        <button id="submitOrderBtn" class="btn-primary" onclick="submitOrder()">✅ تأكيد إرسال الطلب</button>
+    </div>
+</div>
+
+<script src="./config.js"></script>
+<script>
+    // يتم قراءة رابط الـ API من ملف config.js (عدّله مرة واحدة فقط)
+    const API_BASE_URL = (window.INSTACASH_API_BASE || "").replace(/\/$/, "");
+
+    const FALLBACK_CONFIG = {
+        site_open: true,
+        work_hours: "من 8 صباحا إلى 12 ليلا",
+        whatsapp_number: "201068571314",
+        per_mille_cash_to_insta: 20,
+        per_mille_insta_to_cash: 20,
+        min_amount: 1000,
+        max_amount: 60000
+    };
+
+    let config = { ...FALLBACK_CONFIG };
+    let direction = "cash_to_instapay";
+    let allMethods = [];
+
+    function methodByKey(key) {
+        return allMethods.find(m => m && m.method_key === key) || null;
+    }
+
+    function methodKind(key) {
+        const m = methodByKey(key);
+        return m ? m.kind : null;
+    }
+
+    function methodLabel(key) {
+        const m = methodByKey(key);
+        return m ? m.label : key || "";
+    }
+
+    function currentDirection() {
+        const send = document.getElementById("sendMethod");
+        return methodKind(send ? send.value : "") === "instapay" ? "instapay_to_cash" : "cash_to_instapay";
+    }
+
+    function syncDirection() {
+        direction = currentDirection();
+    }
+
+    function populateMethodSelect(select, list) {
+        if (!select) return;
+        const previous = select.value;
+        select.innerHTML = "";
+        if (!list.length) {
+            const opt = document.createElement("option");
+            opt.value = "";
+            opt.textContent = "لا توجد وسائل متاحة حالياً";
+            select.appendChild(opt);
+            return;
+        }
+        for (const m of list) {
+            const opt = document.createElement("option");
+            opt.value = m.method_key;
+            opt.textContent = m.label;
+            select.appendChild(opt);
+        }
+        if (list.some(m => m.method_key === previous)) select.value = previous;
+    }
+
+    function $(id) { return document.getElementById(id); }
+    function safeText(v, fallback = "") {
+        const s = (v === null || v === undefined) ? "" : String(v);
+        return s || fallback;
+    }
+    function toNum(v) {
+        const n = Number(v);
+        return Number.isFinite(n) ? n : 0;
+    }
+    function fmtMoney(v) {
+        const n = toNum(v);
+        return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    }
+    function normalizeWalletNumber(v) { return String(v || "").trim(); }
+    function normalizeIpa(v) { return String(v || "").trim(); }
+    function isWalletNumber(v) { return /^[0-9+\s]{8,20}$/.test(String(v || "").trim()); }
+    function isIpa(v) { const s = String(v || "").trim(); return /^[a-zA-Z0-9@._-]{5,120}$/.test(s) && s.includes('@'); }
+    function showError(msg) { alert(msg); }
+
+    function setApiStatus(message, isError) {
+        let el = $("apiStatusBar");
+        if (!el) {
+            el = document.createElement("div");
+            el.id = "apiStatusBar";
+            el.style.cssText = "margin:10px 15px 0;padding:10px 12px;border-radius:12px;font-size:0.8rem;font-weight:700;display:none;";
+            const container = document.querySelector(".app-container");
+            const alertBar = $("alertBar");
+            const parent = alertBar && alertBar.parentNode;
+            if (parent) parent.insertBefore(el, alertBar.nextSibling);
+            else if (container) container.appendChild(el);
+        }
+        if (!message) { el.style.display = "none"; el.textContent = ""; return; }
+        el.style.display = "block";
+        el.textContent = message;
+        el.style.background = isError ? "#fee2e2" : "#ecfdf5";
+        el.style.color = isError ? "#991b1b" : "#065f46";
+        el.style.border = isError ? "1px solid #fecaca" : "1px solid #a7f3d0";
+    }
+
+    function formatWaLink(raw) {
+        const digits = String(raw || FALLBACK_CONFIG.whatsapp_number).replace(/\D/g, "");
+        const normalized = digits.startsWith("01") && digits.length === 11 ? "2" + digits : digits;
+        return `https://wa.me/${normalized}?text=${encodeURIComponent("مرحباً فريق دعم InstaExchang، أحتاج مساعدة بخصوص عملية تحويل.")}`;
+    }
+
+    function applyConfig() {
+        const badge = $("statusBadge");
+        const alertBar = $("alertBar");
+        const convertBtn = $("convertBtn");
+
+        const apiReady = Boolean(API_BASE_URL);
+        if (!apiReady) {
+            setApiStatus("⚠️ لم يتم ضبط رابط الخادم (API) بعد. لن يتم تسجيل الطلبات حتى يضبط صاحب الموقع API_BASE_URL في index.html.", true);
+        } else {
+            setApiStatus("", false);
+        }
+
+        if (config.site_open) {
+            badge.className = "status-badge";
+            badge.textContent = "🟢 الخدمة متاحة";
+            alertBar.textContent = `⏱️ مواعيد العمل اليومية: ${safeText(config.work_hours, FALLBACK_CONFIG.work_hours)}`;
+            convertBtn.disabled = !apiReady;
+            convertBtn.textContent = apiReady ? "تحويل الآن 🚀" : "الخادم غير مضبوط";
+        } else {
+            badge.className = "status-badge closed";
+            badge.textContent = "🔴 مغلق مؤقتاً";
+            alertBar.textContent = `⚠️ الخدمة متوقفة حالياً — مواعيد العمل: ${safeText(config.work_hours, FALLBACK_CONFIG.work_hours)}`;
+            convertBtn.disabled = true;
+            convertBtn.textContent = "الخدمة غير متاحة حالياً";
+        }
+
+        $("moreWorkHours").textContent = safeText(config.work_hours, FALLBACK_CONFIG.work_hours);
+        $("contactHours").textContent = safeText(config.work_hours, FALLBACK_CONFIG.work_hours);
+        const waUrl = formatWaLink(config.whatsapp_number);
+        $("waQuickBtn").href = waUrl;
+        $("waNavBtn").href = waUrl;
+        $("contactWa").href = waUrl;
+        updateUI();
+        calcFromReceive();
+    }
+
+    async function loadRemoteConfig() {
+        if (!API_BASE_URL) {
+            applyConfig();
+            return;
+        }
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/config`, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+            if (res.ok) {
+                const data = await res.json();
+                config = { ...FALLBACK_CONFIG, ...data };
+            } else {
+                setApiStatus("تعذر تحميل إعدادات الخادم حالياً. تم استخدام إعدادات افتراضية مؤقتًا.", true);
+            }
+        } catch (_) {
+            setApiStatus("تعذر الاتصال بالخادم. تأكد من رابط API وأن خدمة Worker تعمل.", true);
+        }
+        applyConfig();
+    }
+
+    async function loadPaymentMethods() {
+        if (!API_BASE_URL) return false;
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/methods`, {
+                headers: { 'Accept': 'application/json' },
+                cache: 'no-store'
+            });
+            if (!res.ok) return false;
+            const data = await res.json().catch(() => ({}));
+            const list = Array.isArray(data.methods) ? data.methods : [];
+            allMethods = list.filter(m => m && m.method_key && m.is_active !== false);
+
+            populateMethodSelect($("sendMethod"), allMethods);
+            populateMethodSelect($("receiveMethod"), allMethods);
+            syncMethodSelection();
+            return allMethods.length >= 2;
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function syncMethodSelection() {
+        const send = $("sendMethod");
+        const receive = $("receiveMethod");
+        if (!send || !receive || !allMethods.length) return;
+        if (!allMethods.some(m => m.method_key === send.value)) send.value = allMethods[0].method_key;
+        if (!allMethods.some(m => m.method_key === receive.value) || receive.value === send.value) {
+            const alt = allMethods.find(m => m.method_key !== send.value);
+            if (alt) receive.value = alt.method_key;
+        }
+        syncDirection();
+    }
+
+    function onMethodChange() {
+        syncMethodSelection();
+        updateUI();
+        calcFromReceive();
+    }
+
+    function getCurrentRate() {
+        const perMille = currentDirection() === "cash_to_instapay"
+            ? Number(config.per_mille_cash_to_insta || 20)
+            : Number(config.per_mille_insta_to_cash || 20);
+        const safePerMille = Number.isFinite(perMille) ? perMille : 20;
+        return { perMille: safePerMille, decimal: safePerMille / 1000 };
+    }
+
+    function setDirection() {
+        // Older cached pages may still call this; the direction now follows the selected method.
+        syncDirection();
+        updateUI();
+        calcFromReceive();
+    }
+
+    function updateUI() {
+        const { perMille, decimal } = getCurrentRate();
+        const sampleSend = Math.round(1000 * (1 + decimal));
+        const minAmt = toNum(config.min_amount || 1000);
+        const maxAmt = toNum(config.max_amount || 60000);
+        const sendLabel = methodLabel($("sendMethod") ? $("sendMethod").value : "") || "الوسيلة المرسلة";
+        const receiveLabel = methodLabel($("receiveMethod") ? $("receiveMethod").value : "") || "الوسيلة المستلمة";
+
+        $("rateInfo").innerHTML =
+            `الحد الأدنى: <strong>${fmtMoney(minAmt)} جنيه</strong> | الحد الأقصى: <strong>${fmtMoney(maxAmt)} جنيه</strong><br>` +
+            `سعر الصرف: <strong>1000 ${escapeHtml(receiveLabel)} = ${fmtMoney(sampleSend)} ${escapeHtml(sendLabel)}</strong> (${fmtMoney(perMille)} على الألف)`;
+    }
+
+    function escapeHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    function calcFromSend() {
+        const { decimal } = getCurrentRate();
+        const send = parseFloat($("sendAmount").value) || 0;
+        $("receiveAmount").value = Math.floor(send / (1 + decimal));
+    }
+
+    function calcFromReceive() {
+        const { decimal } = getCurrentRate();
+        const receive = parseFloat($("receiveAmount").value) || 0;
+        $("sendAmount").value = Math.ceil(receive * (1 + decimal));
+    }
+
+    async function openCheckout() {
+        if (!config.site_open) return;
+        if (!API_BASE_URL) {
+            showError("لم يتم ضبط رابط الخادم (API) بعد. تواصل مع صاحب الموقع.");
+            return;
+        }
+
+        const methodsReady = await loadPaymentMethods();
+        if (!methodsReady) {
+            showError("وسائل التحويل غير متاحة حالياً. حاول تحديث الصفحة أو تواصل مع الدعم.");
+            return;
+        }
+
+        const receive = parseFloat($("receiveAmount").value) || 0;
+        const send = parseFloat($("sendAmount").value) || 0;
+        const minAmt = toNum(config.min_amount || 1000);
+        const maxAmt = toNum(config.max_amount || 60000);
+
+        if (!Number.isFinite(receive) || !Number.isFinite(send) || receive <= 0 || send <= 0) {
+            showError("يرجى إدخال مبلغ صحيح.");
+            return;
+        }
+        if (receive < minAmt || receive > maxAmt) {
+            showError(`يجب أن يكون مبلغ الاستلام بين ${fmtMoney(minAmt)} و ${fmtMoney(maxAmt)} جنيه.`);
+            return;
+        }
+
+        const sourceKey = $("sendMethod").value;
+        const destKey = $("receiveMethod").value;
+        const sourceMethod = methodByKey(sourceKey);
+        const destMethod = methodByKey(destKey);
+        if (!sourceMethod || !destMethod || sourceKey === destKey) {
+            showError("اختر وسيلتين مختلفتين للتحويل والاستلام.");
+            return;
+        }
+        syncDirection();
+
+        let target = "";
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/receiving-account?provider=${encodeURIComponent(sourceKey)}&amount=${encodeURIComponent(send)}`, {
+                headers: { 'Accept': 'application/json' },
+                cache: 'no-store'
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                showError(data.error || "تعذر جلب بيانات الاستقبال. حاول مرة أخرى.");
+                return;
+            }
+            if (typeof data.account === "string" && data.account) {
+                target = data.account;
+            } else {
+                showError("عذراً، لا توجد حسابات استقبال متاحة حالياً لهذه الوسيلة بهذا المبلغ. جرّب لاحقاً أو اختر وسيلة أخرى.");
+                return;
+            }
+        } catch (_) {
+            showError("تعذر الاتصال بالخادم لجلب بيانات الاستقبال. حاول مرة أخرى.");
+            return;
+        }
+
+        $("modalSendAmt").textContent = fmtMoney(send);
+        $("modalSendMethod").textContent = sourceMethod.label;
+        $("targetWalletNumber").textContent = target;
+
+        const sourceIsWallet = sourceMethod.kind === "wallet";
+        const destIsWallet = destMethod.kind === "wallet";
+        $("senderFieldLabel").textContent = sourceIsWallet
+            ? "رقم المحفظة التي قمت بالتحويل منها:"
+            : `عنوان ${sourceMethod.label} الذي ستحول منه:`;
+        $("senderAccount").placeholder = sourceIsWallet ? "مثال: 010xxxxxxxx" : "مثال: name@instapay";
+
+        $("receiverFieldLabel").textContent = destIsWallet
+            ? `رقم محفظة (${destMethod.label}) المستقبل عليها:`
+            : `عنوان ${destMethod.label} (IPA) أو رقم الاستلام:`;
+        $("receiverAccount").placeholder = destIsWallet ? "مثال: 010xxxxxxxx" : "مثال: name@instapay";
+
+        $("senderAccount").value = "";
+        $("receiverAccount").value = "";
+        $("checkoutModal").classList.add("show");
+    }
+
+    function closeModal() {
+        $("checkoutModal").classList.remove("show");
+    }
+
+    async function copyWallet() {
+        const num = $("targetWalletNumber").textContent || "";
+        try {
+            await navigator.clipboard.writeText(num);
+            showError("تم النسخ: " + num);
+        } catch (_) {
+            const ta = document.createElement('textarea');
+            ta.value = num;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showError("تم النسخ: " + num);
+        }
+    }
+
+    function mapStatusLabel(status) {
+        if (status === "completed") return { text: "مكتمل ✅", cls: "completed" };
+        if (status === "rejected") return { text: "مرفوض ❌", cls: "rejected" };
+        return { text: "قيد المراجعة ⏳", cls: "" };
+    }
+
+    function getStoredOrderRecords() {
+        // New format: [{code, secret}]
+        try {
+            const records = JSON.parse(localStorage.getItem("instacash_my_orders_v2") || "[]");
+            if (Array.isArray(records)) {
+                return records.filter(r => r && typeof r.code === 'string' && /^IC-\d{6}$/.test(r.code) && typeof r.secret === 'string' && r.secret.length >= 16);
+            }
+        } catch (_) {}
+        return [];
+    }
+
+    function saveStoredOrderRecords(records) {
+        const clean = [];
+        const seen = new Set();
+        for (const r of records) {
+            if (!r || !/^IC-\d{6}$/.test(r.code || '')) continue;
+            if (typeof r.secret !== 'string' || r.secret.length < 16) continue;
+            const k = r.code.toUpperCase();
+            if (seen.has(k)) continue;
+            seen.add(k);
+            clean.push({ code: k, secret: r.secret });
+            if (clean.length >= 30) break;
+        }
+        localStorage.setItem("instacash_my_orders_v2", JSON.stringify(clean));
+    }
+
+    function rememberOrderSecret(orderCode, orderSecret) {
+        if (!/^IC-\d{6}$/.test(String(orderCode || "")) || typeof orderSecret !== 'string' || orderSecret.length < 16) return;
+        const records = getStoredOrderRecords();
+        const code = String(orderCode).toUpperCase();
+        const next = [{ code, secret: orderSecret }, ...records.filter(r => r.code !== code)];
+        saveStoredOrderRecords(next);
+    }
+
+    function getLegacyCodes() {
+        try {
+            const codes = JSON.parse(localStorage.getItem("instacash_my_order_codes") || "[]");
+            if (Array.isArray(codes)) return codes.filter(c => /^IC-\d{6}$/.test(String(c || ""))).slice(0, 20);
+        } catch (_) {}
+        return [];
+    }
+
+    function saveLocalOrdersCache(orders) {
+        localStorage.setItem("instacash_local_orders_cache", JSON.stringify((orders || []).slice(0, 30)));
+    }
+    function loadLocalOrdersCache() {
+        try {
+            const orders = JSON.parse(localStorage.getItem("instacash_local_orders_cache") || "[]");
+            return Array.isArray(orders) ? orders : [];
+        } catch (_) { return []; }
+    }
+
+    function validateClientOrder(payload) {
+        const { direction, wallet_provider, destination_provider, sender_account, receiver_account, receive_amount } = payload;
+        const sourceKind = methodKind(wallet_provider);
+        const destKind = methodKind(destination_provider);
+        if (!sourceKind || !destKind || wallet_provider === destination_provider) {
+            return "اختر وسيلتين مختلفتين للتحويل والاستلام.";
+        }
+        if (direction !== (sourceKind === "instapay" ? "instapay_to_cash" : "cash_to_instapay")) {
+            return "مسار التحويل غير صحيح.";
+        }
+        const minAmt = toNum(config.min_amount || 1000);
+        const maxAmt = toNum(config.max_amount || 60000);
+        if (!Number.isFinite(receive_amount) || receive_amount < minAmt || receive_amount > maxAmt) {
+            return `المبلغ يجب أن يكون بين ${fmtMoney(minAmt)} و ${fmtMoney(maxAmt)} جنيه.`;
+        }
+        if (sourceKind === "wallet" ? !isWalletNumber(sender_account) : !isIpa(sender_account)) {
+            return sourceKind === "wallet" ? "رقم المحفظة المرسل غير صحيح." : "عنوان IPA المرسل غير صحيح.";
+        }
+        if (destKind === "wallet" ? !isWalletNumber(receiver_account) : !isIpa(receiver_account)) {
+            return destKind === "wallet" ? "رقم المحفظة المستلم غير صحيح." : "عنوان IPA المستلم غير صحيح.";
+        }
+        return null;
+    }
+
+    async function submitOrder() {
+        if (!API_BASE_URL) {
+            showError("لم يتم ضبط رابط الخادم (API). لا يمكن إرسال الطلب.");
+            return;
+        }
+        if (!config.site_open) {
+            showError("الخدمة متوقفة حالياً.");
+            return;
+        }
+
+        const sender = normalizeWalletNumber($("senderAccount").value);
+        const receiver = normalizeWalletNumber($("receiverAccount").value);
+
+        syncMethodSelection();
+        const sourceKey = $("sendMethod").value;
+        const destKey = $("receiveMethod").value;
+        const sourceMethod = methodByKey(sourceKey);
+        const destMethod = methodByKey(destKey);
+        if (!sourceMethod || !destMethod || sourceKey === destKey) {
+            showError("اختر وسيلتين مختلفتين للتحويل والاستلام.");
+            return;
+        }
+        const payload = {
+            direction: currentDirection(),
+            wallet_provider: sourceKey,
+            destination_provider: destKey,
+            send_method: sourceMethod.label,
+            receive_method: destMethod.label,
+            send_amount: Number($("sendAmount").value),
+            receive_amount: Number($("receiveAmount").value),
+            target_account: $("targetWalletNumber").textContent.trim(),
+            sender_account: sender,
+            receiver_account: receiver
+        };
+
+        const clientErr = validateClientOrder(payload);
+        if (clientErr) { showError(clientErr); return; }
+
+        const btn = $("convertBtn");
+        const oldBtnText = btn.textContent;
+        btn.disabled = true;
+
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/orders`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                showError(data.error || "تعذر إرسال الطلب. حاول مرة أخرى.");
+                return;
+            }
+            const order = data.order;
+            if (!order || !order.order_code || !order.order_secret) {
+                showError("تم إنشاء الطلب لكن لم تصل بيانات المتابعة. تواصل مع الدعم.");
+                return;
+            }
+
+            rememberOrderSecret(order.order_code, order.order_secret);
+            // keep a local cache for instant display
+            const cached = loadLocalOrdersCache().filter(o => o.order_code !== order.order_code);
+            cached.unshift({
+                order_code: order.order_code,
+                order_secret: order.order_secret,
+                send_method: order.send_method,
+                receive_method: order.receive_method,
+                send_amount: order.send_amount,
+                receive_amount: order.receive_amount,
+                target_account: order.target_account,
+                receiver_account: order.receiver_account,
+                status: order.status,
+                admin_note: order.admin_note || null,
+                created_at: order.created_at
+            });
+            saveLocalOrdersCache(cached);
+
+            $("senderAccount").value = "";
+            $("receiverAccount").value = "";
+            closeModal();
+            alert(`✅ تم تسجيل طلبك بنجاح. رقم الطلب: ${order.order_code}\nاحتفظ بالرقم لمتابعة الحالة.`);
+            switchTab("orders");
+        } catch (_) {
+            showError("تعذر الاتصال بالخادم. تحقق من الإنترنت أو رابط API.");
+        } finally {
+            btn.disabled = !config.site_open || !API_BASE_URL;
+            btn.textContent = (!config.site_open) ? "الخدمة غير متاحة حالياً" : (API_BASE_URL ? "تحويل الآن 🚀" : "الخادم غير مضبوط");
+            if (!btn.disabled) btn.textContent = oldBtnText || "تحويل الآن 🚀";
+            applyConfig();
+        }
+    }
+
+    function renderOrders(orders, noteText) {
+        const container = $("ordersList");
+        container.innerHTML = "";
+
+        if (noteText) {
+            const note = document.createElement("div");
+            note.style.cssText = "background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:10px;border-radius:10px;font-size:0.78rem;margin-bottom:10px;";
+            note.textContent = noteText;
+            container.appendChild(note);
+        }
+
+        if (!orders || orders.length === 0) {
+            const p = document.createElement("p");
+            p.style.cssText = "color:var(--muted); font-size:0.85rem; text-align:center; padding:20px 0;";
+            p.textContent = "لا توجد معاملات مسجلة حتى الآن.";
+            container.appendChild(p);
+            return;
+        }
+
+        for (const o of orders) {
+            const st = mapStatusLabel(o.status);
+            const card = document.createElement("div");
+            card.className = "tx-card";
+
+            const top = document.createElement("div");
+            top.style.cssText = "display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;";
+
+            const strong = document.createElement("strong");
+            const route = `${safeText(o.send_method, "")} → ${safeText(o.receive_method, "")}`.trim();
+            strong.textContent = `#${safeText(o.order_code, "")}${route && route !== '→' ? ' • ' + route : ''}`;
+
+            const badge = document.createElement("span");
+            badge.className = `badge-status ${st.cls || ""}`.trim();
+            badge.textContent = st.text;
+
+            top.appendChild(strong);
+            top.appendChild(badge);
+            card.appendChild(top);
+
+            const line1 = document.createElement("div");
+            line1.appendChild(document.createTextNode("المُرسل: "));
+            const b1 = document.createElement("b");
+            b1.textContent = `${fmtMoney(o.send_amount)} ج.م`;
+            line1.appendChild(b1);
+            if (o.target_account) {
+                line1.appendChild(document.createTextNode(" (إلى: "));
+                const code = document.createElement("code");
+                code.textContent = safeText(o.target_account);
+                line1.appendChild(code);
+                line1.appendChild(document.createTextNode(")"));
+            }
+            card.appendChild(line1);
+
+            const line2 = document.createElement("div");
+            line2.appendChild(document.createTextNode("المستلم: "));
+            const b2 = document.createElement("b");
+            b2.style.color = "#059669";
+            b2.textContent = `${fmtMoney(o.receive_amount)} ج.م`;
+            line2.appendChild(b2);
+            if (o.receiver_account) {
+                line2.appendChild(document.createTextNode(" (لحساب: "));
+                const code2 = document.createElement("code");
+                code2.textContent = safeText(o.receiver_account);
+                line2.appendChild(code2);
+                line2.appendChild(document.createTextNode(")"));
+            }
+            card.appendChild(line2);
+
+            if (o.created_at) {
+                const time = document.createElement("div");
+                time.style.cssText = "margin-top:4px;color:#6b7280;font-size:0.75rem;";
+                const d = new Date(o.created_at);
+                time.textContent = isNaN(d.getTime()) ? String(o.created_at) : d.toLocaleString('ar-EG');
+                card.appendChild(time);
+            }
+
+            if (o.admin_note) {
+                const note = document.createElement("div");
+                note.style.cssText = "margin-top:4px; color:#b45309;";
+                note.textContent = `ملاحظة: ${safeText(o.admin_note)}`;
+                card.appendChild(note);
+            }
+
+            if (o._limited) {
+                const limited = document.createElement("div");
+                limited.style.cssText = "margin-top:4px; color:#9a3412; font-size:0.72rem;";
+                limited.textContent = "بيانات قديمة محفوظة بدون رمز متابعة سري. التفاصيل الكاملة تظهر للطلبات الجديدة فقط.";
+                card.appendChild(limited);
+            }
+
+            container.appendChild(card);
+        }
+    }
+
+    async function refreshOrders() {
+        const records = getStoredOrderRecords();
+        const legacyCodes = getLegacyCodes();
+        const cached = loadLocalOrdersCache();
+
+        if (!API_BASE_URL) {
+            renderOrders(cached, "تم عرض النسخة المحفوظة محليًا فقط (لا يوجد اتصال API مضبوط).");
+            return;
+        }
+
+        const results = [];
+        const seenCodes = new Set();
+
+        // Secure lookup for new records (with secret)
+        for (const rec of records.slice(0, 20)) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/orders/lookup?code=${encodeURIComponent(rec.code)}&secret=${encodeURIComponent(rec.secret)}`, { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    const order = Array.isArray(data.orders) ? data.orders[0] : null;
+                    if (order && order.order_code) {
+                        // Keep secret locally (not returned by lookup) for cache continuity
+                        results.push({ ...order, order_secret: rec.secret });
+                        seenCodes.add(order.order_code);
+                    }
+                }
+            } catch (_) {
+                // fallback to cache below
+            }
+        }
+
+        // Legacy codes (status only) - only those not already covered
+        const uncoveredLegacy = legacyCodes.filter(c => !seenCodes.has(c)).slice(0, 20);
+        if (uncoveredLegacy.length > 0) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/orders/lookup?codes=${encodeURIComponent(uncoveredLegacy.join(","))}`, { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data.orders)) {
+                        for (const o of data.orders) {
+                            if (o && o.order_code && !seenCodes.has(o.order_code)) {
+                                // Try merge with cache for richer display
+                                const cachedMatch = cached.find(x => x.order_code === o.order_code) || {};
+                                results.push({ ...cachedMatch, ...o, _limited: true });
+                                seenCodes.add(o.order_code);
+                            }
+                        }
+                    }
+                }
+            } catch (_) {}
+        }
+
+        // Merge any cached items not returned (network issues)
+        for (const c of cached) {
+            if (c && c.order_code && !seenCodes.has(c.order_code)) {
+                // only show cached items that belong to known secrets/codes
+                const known = records.some(r => r.code === c.order_code) || legacyCodes.includes(c.order_code);
+                if (known) results.push(c);
+            }
+        }
+
+        // Sort newest first when dates exist
+        results.sort((a,b) => {
+            const ta = Date.parse(a.created_at || 0) || 0;
+            const tb = Date.parse(b.created_at || 0) || 0;
+            return tb - ta;
+        });
+
+        saveLocalOrdersCache(results);
+        const hasLegacyOnly = results.some(r => r._limited);
+        renderOrders(results, hasLegacyOnly ? "بعض الطلبات القديمة تظهر بحالة محدودة فقط لأسباب أمان. الطلبات الجديدة تُحفظ برمز متابعة سري تلقائيًا." : "");
+    }
+
+    function switchTab(tab) {
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+        document.querySelectorAll(".site-nav button").forEach(n => n.classList.toggle("active", n.dataset.tab === tab));
+
+        const page = $("page-" + tab);
+        if (page) page.classList.add("active");
+        const navBtn = $("nav-" + tab);
+        if (navBtn) navBtn.classList.add("active");
+
+        const hash = tab === "home" ? "" : `#${tab}`;
+        if (location.hash !== hash) history.replaceState(null, "", `${location.pathname}${location.search}${hash}`);
+
+        if (tab === "orders") refreshOrders();
+    }
+
+    async function initApp() {
+        await loadRemoteConfig();
+        await loadPaymentMethods();
+        updateUI();
+        calcFromReceive();
+    }
+
+    initApp();
+    const initialTab = location.hash.slice(1);
+    if (["home","orders","more","about","reviews","affiliate","blog","contact","privacy","terms"].includes(initialTab)) switchTab(initialTab);
+</script>
+
+</body>
+</html>
