@@ -139,7 +139,7 @@ export default {
         const order = rpcResult?.order;
         if (order && env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
           const msg =
-            `🔔 طلب تحويل جديد — InstaExchang\n` +
+            `🔔 طلب تحويل جديد — Bein Cash\n` +
             `• رقم الطلب: ${order.order_code}\n` +
             `• المسار: ${safeTg(order.send_method)} ➔ ${safeTg(order.receive_method)}\n` +
             `• المبلغ المُرسل: ${order.send_amount} ج.م\n` +
