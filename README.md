@@ -1,6 +1,6 @@
-# Bein Cash | منصة التحويلات الإلكترونية
+# InstaCash | منصة التحويلات الإلكترونية
 
-واجهة عربية متجاوبة باسم Bein Cash، مع الشعار المطلوب ومحوّل التحويلات وسجل الطلبات ولوحة الإدارة وواجهة Cloudflare Worker الحالية.
+واجهة عربية متجاوبة باسم InstaCash، مع محوّل التحويلات وسجل الطلبات ولوحة الإدارة وواجهة Cloudflare Worker الحالية.
 
 تضم الواجهة الرئيسية، من نحن، آراء العملاء، برنامج الإحالة، المدونة، التواصل، الشروط وسياسة الخصوصية. التنقل يتم داخل الموقع عبر روابط `#` ويعمل على GitHub Pages.
 
@@ -11,9 +11,9 @@
 3. أضف أصل GitHub Pages الجديد إلى `ALLOWED_ORIGIN` في إعدادات Worker إذا كان مختلفاً عن النطاق المضبوط حالياً.
 4. افتح `/admin/` للوصول إلى لوحة الإدارة.
 
-> الحزمة المنشأة باسم `bein-cash-ready.zip` تستثني ملف بيانات النشر المحلي. لا ترفع أسرار Cloudflare أو Supabase إلى GitHub.
+> الحزمة المنشأة باسم `instacash-ready.zip` تستثني ملف بيانات النشر المحلي. لا ترفع أسرار Cloudflare أو Supabase إلى GitHub.
 
-إعدادات API الداخلية القديمة مثل `INSTACASH_API_BASE` هي أسماء تقنية متوافقة مع قاعدة البيانات الحالية، بينما الاسم الظاهر للعملاء هو Bein Cash.
+الاسم الظاهر للعملاء هو InstaCash. تبقى أسماء API الداخلية متوافقة مع قاعدة البيانات الحالية.
 
 منصة تحويل بين المحافظ الإلكترونية في مصر (فودافون كاش / اتصالات كاش / أورنج كاش) و**إنستاباي (InstaPay)**.
 
@@ -95,5 +95,5 @@
 - الـ API: https://instacashs-api.a-samy1020.workers.dev
 - مستودع GitHub: `asamy1020-cmyk/instacashs` (عام، GitHub Pages من `main` / root).
 - قاعدة البيانات: Supabase project `ksrpziibrxwzibnydave` (المؤسسة `instacashs`).
-- `ALLOWED_ORIGIN` مضبوط على نطاق GitHub Pages فقط.
+- `ALLOWED_ORIGIN` يشمل GitHub Pages و`instacash.eu.org` و`www.instacash.eu.org`؛ النطاق المخصص يعمل بعد تفعيل تفويضه في EU.org وCloudflare وربطه من GitHub Pages.
 - تنبيهات Telegram: تُفعّل بإضافة `TELEGRAM_BOT_TOKEN` و `TELEGRAM_CHAT_ID` كأسرار في الـ Worker.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>إعداد تنبيهات تليجرام - Bein Cash</title>
+  <title>إعداد تنبيهات تليجرام - InstaCash</title>
   <style>
     body { font-family: Tahoma, Arial, sans-serif; background:#0f172a; color:#e2e8f0; max-width:680px; margin:40px auto; padding:20px; }
     h1 { font-size:22px; color:#38bdf8; }
@@ -13,6 +13,12 @@
     button.secondary { background:#475569; }
     p { line-height:1.8; }
     #status { margin-top:12px; color:#fbbf24; }
+    @media (max-width:600px) {
+      body { margin:0 auto; padding:20px 16px calc(20px + env(safe-area-inset-bottom)); }
+      h1 { font-size:1.25rem; line-height:1.5; }
+      input { min-height:44px; font-size:16px; }
+      button { min-height:44px; margin-inline-start:0; }
+    }
   </style>
 </head>
 <body>
